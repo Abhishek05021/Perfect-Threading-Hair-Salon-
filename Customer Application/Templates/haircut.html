@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Haircuts{% endblock %}
+
+{% block content %}
+<section class="haircut-hero">
+    <div class="haircut-slideshow">
+        <img src="{{ url_for('static', filename='images/haircut1.jpg') }}" alt="Classic Bob">
+        <img src="{{ url_for('static', filename='images/haircut2.jpg') }}" alt="Layered Cut">
+        <img src="{{ url_for('static', filename='images/haircut3.jpg') }}" alt="Pixie Style">
+    </div>
+    <div class="hero-text">
+        <h1>Signature Haircuts</h1>
+        <p>From timeless classics to trendy transformations, we do it all.</p>
+    </div>
+</section>
+
+<section class="haircut-services">
+    <h2>Popular Styles</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <img src="{{ url_for('static', filename='images/bob.jpg') }}" alt="Classic Bob">
+            <h3>Classic Bob</h3>
+            <p>Elegant and modern – a versatile cut for all occasions.</p>
+        </div>
+        <div class="service-card">
+            <img src="{{ url_for('static', filename='images/layers.jpg') }}" alt="Layered Cut">
+            <h3>Layered Cut</h3>
+            <p>Add volume and movement with expertly crafted layers.</p>
+        </div>
+        <div class="service-card">
+            <img src="{{ url_for('static', filename='images/pixie.jpg') }}" alt="Pixie Cut">
+            <h3>Pixie Cut</h3>
+            <p>Chic, bold, and stylish for the confident you.</p>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials">
+    <h2>Happy Clients</h2>
+    <div class="testimonial-slider">
+        <div class="testimonial">
+            <p>"I absolutely love my new pixie cut — so refreshing!"</p>
+            <h4>- Rina S.</h4>
+        </div>
+        <div class="testimonial">
+            <p>"My bob haircut turned out amazing. Thank you!"</p>
+            <h4>- Meera J.</h4>
+        </div>
+        <div class="testimonial">
+            <p>"Stylists here really understand what suits you best!"</p>
+            <h4>- Tanya D.</h4>
+        </div>
+    </div>
+</section>
+{% endblock %}

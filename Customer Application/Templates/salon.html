@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Salon{% endblock %}
+
+{% block content %}
+<section class="salon-hero">
+    <div class="salon-slideshow">
+        <img src="{{ url_for('static', filename='images/service1.jpg') }}" alt="Hair Styling">
+        <img src="{{ url_for('static', filename='images/service2.jpg') }}" alt="Facials">
+        <img src="{{ url_for('static', filename='images/service3.jpg') }}" alt="Nail Art">
+    </div>
+    <div class="hero-text">
+        <h1>Welcome to Beauty Bliss</h1>
+        <p>Experience luxury salon services tailored for you.</p>
+    </div>
+</section>
+
+<section class="salon-services">
+    <h2>Our Services</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <img src="{{ url_for('static', filename='images/haircut.jpg') }}" alt="Haircut">
+            <h3>Haircut & Styling</h3>
+            <p>From trims to total makeovers, we shape your perfect look.</p>
+        </div>
+        <div class="service-card">
+            <img src="{{ url_for('static', filename='images/facial.jpg') }}" alt="Facials">
+            <h3>Facials</h3>
+            <p>Deep-cleanse, exfoliate, and refresh your skin.</p>
+        </div>
+        <div class="service-card">
+            <img src="{{ url_for('static', filename='images/nail.jpg') }}" alt="Nail Care">
+            <h3>Manicure & Pedicure</h3>
+            <p>Luxurious hand and foot care using top-quality products.</p>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials">
+    <h2>Client Love</h2>
+    <div class="testimonial-slider">
+        <div class="testimonial">
+            <p>"Best salon experience ever! Staff is amazing and so friendly."</p>
+            <h4>- Ayesha K.</h4>
+        </div>
+        <div class="testimonial">
+            <p>"My facial was heavenly — glowing skin in one session!"</p>
+            <h4>- Priya M.</h4>
+        </div>
+        <div class="testimonial">
+            <p>"Absolutely loved my haircut. Coming back for sure!"</p>
+            <h4>- Lara G.</h4>
+        </div>
+    </div>
+</section>
+{% endblock %}

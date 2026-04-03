@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="confirmation-container">
+    <div class="confirmation-card">
+        <h2 class="confirmation-title">Booking Confirmed!</h2>
+        <p>Thank you, <strong>{{ booking.FullName }}</strong>! Your appointment is confirmed.</p>
+
+        <div class="booking-details">
+            <p><strong>Confirmation Number:</strong> {{ booking.ConfirmationNumber }}</p>
+            <p><strong>Date:</strong> {{ booking.BookingDate }}</p>
+            <p><strong>Time:</strong> {{ booking.BookingTime }}</p>
+            <p><strong>Phone:</strong> {{ booking.PhoneNumber }}</p>
+            <p><strong>Status:</strong> {{ booking.Status }}</p>
+            <p><strong>Location:</strong> {{ booking.Location }}</p>
+
+            {% if booking.Location == "Downtown" %}
+                <p><strong>Address:</strong> 123 Main St, Downtown City</p>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3021.905178801372!2d-74.0060!3d40.7128!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0x0!2zNDAlNDInNDYuMSJOIDc0wrAwMCcwMC4wIlc!5e0!3m2!1sen!2sus!4v1610000000000" 
+                    width="100%" 
+                    height="300" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            {% elif booking.Location == "Central Park" %}
+                <p><strong>Address:</strong> 456 Park Ave, Central Park City</p>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3021.905178801372!2d-73.9654!3d40.7851!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0x0!2zNDAuNzU1MSwgLTczLjk2NTQ!5e0!3m2!1sen!2sus!4v1610000000000" 
+                    width="100%" 
+                    height="300" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

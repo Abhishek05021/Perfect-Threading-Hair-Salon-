@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Book Appointment{% endblock %}
+{% block content %}
+
+<!-- Wait Time Display for Each Location -->
+<div class="wait-time-section">
+    <div class="wait-card">
+        <h3>Downtown</h3>
+        <p class="label">Estimated Wait Time</p>
+        <div id="wait-downtown">Loading...</div>
+        <div id="level-downtown" class="wait-level">Fetching...</div>
+        <button onclick="bookAt('Downtown')" class="book-btn">Book Now</button>
+    </div>
+
+    <div class="wait-card">
+        <h3>Central Park</h3>
+        <p class="label">Estimated Wait Time</p>
+        <div id="wait-central">Loading...</div>
+        <div id="level-central" class="wait-level">Fetching...</div>
+        <button onclick="bookAt('Central Park')" class="book-btn">Book Now</button>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Full Booking Form -->
+<div class="booking-container">
+    <div class="booking-form-wrapper">
+        <h2 class="booking-title">Special Booking</h2>
+
+        <form action="{{ url_for('book') }}" method="POST" class="booking-form">
+
+            <label for="location">Choose Location</label>
+            <select id="location" name="location" required>
+                <option value="">-- Select Location --</option>
+                <option value="Downtown">Downtown</option>
+                <option value="Central Park">Central Park</option>
+            </select>
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="1234567890" pattern="[0-9]{10}" required>
+            <small class="note">Enter a 10-digit number</small>
+
+            <label for="date">Preferred Date</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="time">Preferred Time</label>
+            <select id="time" name="time" required>
+                <option value="">-- Select Time --</option>
+                {% for hour in range(10, 22) %}  {# from 10 AM to 10 PM #}
+                    {% for minute in [0, 15, 30, 45] %}  {# 15-min intervals #}
+                        {% set value = "%02d:%02d" % (hour, minute) %}
+                        {% set display_hour = hour if hour <= 12 else hour - 12 %}
+                        {% set display_meridiem = 'AM' if hour < 12 else 'PM' %}
+                        {% set label = "%d:%02d %s" % (display_hour, minute, display_meridiem) %}
+                        <option value="{{ value }}">{{ label }}</option>
+                    {% endfor %}
+                {% endfor %}
+            </select>
+
+            <label for="service_type">Service Type</label>
+            <select id="service_type" name="service_type" required>
+                <option value="">-- Select Service --</option>
+                <option value="Men's Haircut">Men's Haircut</option>
+                <option value="Women's Haircut">Women's Haircut</option>
+                <option value="Children Haircut">Children Haircut</option>
+                <option value="Threading">Threading</option>
+                <option value="Other Women's Services">Other Women's Services</option>
+                <option value="Other Men's Services">Other Men's Services</option>
+            </select>
+
+            <button type="submit" class="submit-btn">Confirm Booking</button>
+        </form>
+    </div>
+</div>
+
+<!-- JS for Live Wait Time & Booking -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+{% endblock %}

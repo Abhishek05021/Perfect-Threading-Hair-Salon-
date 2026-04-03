@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Quick Booking{% endblock %}
+{% block content %}
+
+<div class="booking-container">
+    <div class="booking-form-wrapper">
+        <h2 class="booking-title">Quick Booking at {{ location }}</h2>
+        <form action="{{ url_for('book_simple') }}" method="POST" class="booking-form">
+
+            <input type="hidden" name="location" value="{{ location }}">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+            <small class="note">Enter a 10-digit number</small>
+
+            <button type="submit" class="submit-btn" id="confirm-booking-btn">Confirm Booking</button>
+            <p id="salon-status" class="salon-status-text"></p>
+        </form>
+    </div>
+</div>
+
+
+{% endblock %}

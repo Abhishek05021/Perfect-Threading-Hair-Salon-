@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hair Salon{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Open+Sans&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header + Navbar -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="{{ url_for('home') }}" class="logo">Hair Salon</a>
+    
+            <!-- Hamburger Icon -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+    
+            <!-- Navigation Links -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('salon') }}">Salon</a></li>
+                <li><a href="{{ url_for('haircut') }}">Haircuts</a></li>
+                <li><a href="{{ url_for('team') }}">Our Team</a></li>
+                <li><a href="{{ url_for('booking') }}">Book Appointment</a></li>
+            </ul>
+        </div>
+    </header>    
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+
+
+            <!-- Only show slideshow and locations on homepage -->
+            {% if request.path == '/' %}
+            <!-- Slideshow -->
+            <section class="hero-slideshow">
+                <div class="slides">
+                    <img src="{{ url_for('static', filename='images/salon1.jpg') }}" alt="Salon Interior">
+                    <img src="{{ url_for('static', filename='images/salon2.jpg') }}" alt="Hair Styling">
+                    <img src="{{ url_for('static', filename='images/salon3.jpg') }}" alt="Haircut Session">
+                </div>
+            </section>
+
+            <!-- Locations -->
+            <section class="locations-hours">
+                <div class="container location-grid">
+                    <div class="location-card">
+                        <img src="{{ url_for('static', filename='images/downtown.jpg') }}" alt="Downtown Salon">
+                        <h3>Downtown Location</h3>
+                        <p>📍 117 East Broad Street, Columbus, OH 43215</p>
+                        <p>🕒 Mon–Sat: 9 AM – 7 PM</p>
+                    </div>
+                    <div class="location-card">
+                        <img src="{{ url_for('static', filename='images/centralpark.jpg') }}" alt="Central Park Salon">
+                        <h3>Central Park Location</h3>
+                        <p>📍 2256 E Main St, Bexley, OH 43209</p>
+                        <p>🕒 Mon–Sat: 10 AM – 6 PM</p>
+                    </div>
+                </div>
+            </section>
+        {% endif %}
+
+        
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 ATech. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

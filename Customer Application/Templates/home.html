@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Home - Hair Salon{% endblock %}
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" data-background-image="{{ url_for('static', filename='images/salon-banner.jpg') }}">
+    <div class="hero-text">
+        <h1>Welcome to Hair Bliss Salon</h1>
+        <p>Your destination for premium hair care and styling. Where beauty meets elegance!</p>
+        <a href="/booking" class="cta-button">Book an Appointment</a>
+    </div>
+</section>
+
+<!-- Salon Highlights -->
+<section class="salon-highlights">
+    <div class="container">
+        <h2>Salon Highlights</h2>
+        <div class="highlights-grid">
+            <div class="highlight-card">
+                <img src="{{ url_for('static', filename='images/hair_transformation.jpg') }}" alt="Hair Transformation">
+                <h3>Hair Transformations</h3>
+                <p>From dull to dazzling, our expert stylists will transform your hair to perfection.</p>
+            </div>
+            <div class="highlight-card">
+                <img src="{{ url_for('static', filename='images/exclusive_package.jpg') }}" alt="Exclusive Packages">
+                <h3>Exclusive Packages</h3>
+                <p>Get the best value with our special bundles designed to pamper you.</p>
+            </div>
+            <div class="highlight-card">
+                <img src="{{ url_for('static', filename='images/bridal_services.jpg') }}" alt="Bridal Services">
+                <h3>Bridal Services</h3>
+                <p>Make your big day even more beautiful with our premium bridal styling services.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Before & After Gallery -->
+<section class="before-after-gallery">
+    <div class="container">
+        <h2>Before & After Transformations</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="{{ url_for('static', filename='images/before_after1.jpg') }}" alt="Before & After 1">
+                <div class="overlay">
+                    <p class="overlay-text">From Frizz to Fabulous</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="{{ url_for('static', filename='images/before_after2.jpg') }}" alt="Before & After 2">
+                <div class="overlay">
+                    <p class="overlay-text">A New Look for a New You</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="{{ url_for('static', filename='images/before_after3.jpg') }}" alt="Before & After 3">
+                <div class="overlay">
+                    <p class="overlay-text">Glamour Makeover</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

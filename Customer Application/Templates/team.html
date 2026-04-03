@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Our Team{% endblock %}
+
+{% block content %}
+<div class="team-container">
+    <h2 class="team-heading">Meet Our Team</h2>
+    <p class="team-intro">Our stylists are passionate, experienced, and dedicated to helping you look and feel your best.</p>
+
+    <!-- Salon Owner -->
+    <div class="owner-section">
+        <img src="{{ url_for('static', filename='images/owner.jpg') }}" alt="Salon Owner" class="team-photo owner-photo">
+        <h3 class="team-name">Sophia Lane</h3>
+        <p class="team-role">Owner & Creative Director</p>
+        <p class="team-description">Sophia has over 15 years of experience in the beauty industry. She brings vision, passion, and precision to every style and client experience.</p>
+    </div>
+
+    <!-- Men's Haircut Team -->
+    <h3 class="team-subheading">Men's Haircut Specialists</h3>
+    <div class="team-grid">
+        <div class="team-card">
+            <img src="{{ url_for('static', filename='images/team_m1.jpg') }}" alt="John Smith" class="team-photo">
+            <h4 class="team-name">John Smith</h4>
+            <p class="team-description">Precision fades and classic cuts are John's specialty.</p>
+        </div>
+        <div class="team-card">
+            <img src="{{ url_for('static', filename='images/team_m2.jpg') }}" alt="Mike Johnson" class="team-photo">
+            <h4 class="team-name">Mike Johnson</h4>
+            <p class="team-description">Modern styles and excellent beard trims.</p>
+        </div>
+        <div class="team-card">
+            <img src="{{ url_for('static', filename='images/team_m3.jpg') }}" alt="Chris Allen" class="team-photo">
+            <h4 class="team-name">Chris Allen</h4>
+            <p class="team-description">Known for sharp, stylish cuts and friendly service.</p>
+        </div>
+        <div class="team-card">
+            <img src="{{ url_for('static', filename='images/team_m4.jpg') }}" alt="Liam Brooks" class="team-photo">
+            <h4 class="team-name">Liam Brooks</h4>
+            <p class="team-description">Fade expert and customer favorite for men's styling.</p>
+        </div>
+        <div class="team-card">
+            <img src="{{ url_for('static', filename='images/team_m5.jpg') }}" alt="Aaron Black" class="team-photo">
+            <h4 class="team-name">Aaron Black</h4>
+            <p class="team-description">Brings creativity and energy to every haircut.</p>
+        </div>
+    </div>
+
+    <!-- Women's Services Team -->
+    <h3 class="team-subheading">Women's Services Experts</h3>
+    <div class="team-grid">
+        <div class="team-card">
+            <img src="{{ url_for('static', filename='images/team_w1.jpg') }}" alt="Emma Green" class="team-photo">
+            <h4 class="team-name">Emma Green</h4>
+            <p class="team-description">Expert in balayage, color, and long-layered cuts.</p>
+        </div>
+        <div class="team-card">
+            <img src="{{ url_for('static', filename='images/team_w2.jpg') }}" alt="Lily Rose" class="team-photo">
+            <h4 class="team-name">Lily Rose</h4>
+            <p class="team-description">Bridal hair, highlights, and creative styles.</p>
+        </div>
+        <div class="team-card">
+            <img src="{{ url_for('static', filename='images/team_w3.jpg') }}" alt="Grace Parker" class="team-photo">
+            <h4 class="team-name">Grace Parker</h4>
+            <p class="team-description">Loves working with curly hair and vibrant colors.</p>
+        </div>
+        <div class="team-card">
+            <img src="{{ url_for('static', filename='images/team_w4.jpg') }}" alt="Sophia Morgan" class="team-photo">
+            <h4 class="team-name">Sophia Morgan</h4>
+            <p class="team-description">Creative director for fashion-forward styles.</p>
+        </div>
+        <div class="team-card">
+            <img src="{{ url_for('static', filename='images/team_w5.jpg') }}" alt="Isabella Cruz" class="team-photo">
+            <h4 class="team-name">Isabella Cruz</h4>
+            <p class="team-description">Color correction and full makeovers are her forte.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
